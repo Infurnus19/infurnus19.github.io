@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="#71717A" stroke-opacity="0.14" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <path d="M 20 36 L 20 20 L 36 20 M 764 20 L 780 20 L 780 36 M 20 464 L 20 480 L 36 480 M 764 480 L 780 480 L 780 464" stroke="#71717A" stroke-opacity="0.5" stroke-width="1.2"/>
+  <!-- RC Boat Hull planform & electronics bay -->
+  <g stroke="#52525B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Hull planform -->
+    <path d="M 180 250 Q 250 165 430 175 L 600 190 L 600 310 L 430 325 Q 250 335 180 250 Z"/>
+    <!-- Centerline -->
+    <line x1="160" y1="250" x2="620" y2="250" stroke-dasharray="6 4" stroke-opacity="0.5"/>
+    <!-- Electronics bay: ESP32 + Buck converter + LiPo -->
+    <rect x="330" y="210" width="110" height="80" rx="3" stroke="#1D4ED8" stroke-width="1.8"/>
+    <rect x="465" y="220" width="80" height="60" rx="3"/>
+    <!-- Rudder / prop -->
+    <line x1="600" y1="250" x2="632" y2="250" stroke="#1D4ED8" stroke-width="1.8"/>
+    <line x1="632" y1="232" x2="632" y2="268" stroke="#1D4ED8" stroke-width="1.8"/>
+  </g>
+  <text x="36" y="462" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#71717A" letter-spacing="0.06em">PRJ-08 // EMBEDDED-RC-BOAT // REPLACE WITH RENDER: 1600x1000 PNG/WEBP</text>
+</svg>

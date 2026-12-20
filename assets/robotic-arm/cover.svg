@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="#71717A" stroke-opacity="0.14" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <path d="M 20 36 L 20 20 L 36 20 M 764 20 L 780 20 L 780 36 M 20 464 L 20 480 L 36 480 M 764 480 L 780 480 L 780 464" stroke="#71717A" stroke-opacity="0.5" stroke-width="1.2"/>
+  <!-- Multi-DOF Robotic Arm kinematic links -->
+  <g stroke="#52525B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Base pedestal -->
+    <rect x="210" y="340" width="120" height="28" rx="3"/>
+    <rect x="245" y="310" width="50" height="30"/>
+    <!-- Link 1 -->
+    <line x1="270" y1="300" x2="365" y2="180" stroke-width="2.4"/>
+    <!-- Link 2 -->
+    <line x1="365" y1="180" x2="520" y2="215" stroke-width="2.4"/>
+    <!-- End effector wrist -->
+    <line x1="520" y1="215" x2="575" y2="255" stroke="#1D4ED8" stroke-width="2"/>
+    <path d="M 575 245 L 598 245 M 575 265 L 598 265" stroke="#1D4ED8" stroke-width="1.8"/>
+    <!-- Revolute joints -->
+    <circle cx="270" cy="300" r="14" fill="none" stroke="#1D4ED8" stroke-width="1.8"/>
+    <circle cx="365" cy="180" r="12" fill="none" stroke="#1D4ED8" stroke-width="1.8"/>
+    <circle cx="520" cy="215" r="10" fill="none" stroke="#1D4ED8" stroke-width="1.8"/>
+  </g>
+  <text x="36" y="462" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#71717A" letter-spacing="0.06em">PRJ-07 // ROBOTIC-ARM-CAD // REPLACE WITH RENDER: 1600x1000 PNG/WEBP</text>
+</svg>

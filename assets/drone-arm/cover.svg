@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="#71717A" stroke-opacity="0.14" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <path d="M 20 36 L 20 20 L 36 20 M 764 20 L 780 20 L 780 36 M 20 464 L 20 480 L 36 480 M 764 480 L 780 480 L 780 464" stroke="#71717A" stroke-opacity="0.5" stroke-width="1.2"/>
+  <!-- Topology-optimized Drone Arm schematic -->
+  <g stroke="#52525B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Cantilever root & M5 mounting holes -->
+    <rect x="160" y="195" width="70" height="110" rx="6"/>
+    <circle cx="195" cy="222" r="9"/>
+    <circle cx="195" cy="278" r="9"/>
+    <!-- Truss / topology optimized arm -->
+    <path d="M 230 205 L 570 232 L 570 268 L 230 295 Z" stroke="#1D4ED8" stroke-width="1.8"/>
+    <!-- Internal lightweighting cutouts -->
+    <polygon points="255,222 330,228 330,272 255,278"/>
+    <polygon points="355,230 430,236 430,264 355,270"/>
+    <polygon points="455,238 525,243 525,257 455,262"/>
+    <!-- Motor mount end -->
+    <circle cx="600" cy="250" r="32"/>
+    <circle cx="600" cy="250" r="12"/>
+    <!-- 25 N load vector -->
+    <line x1="600" y1="150" x2="600" y2="208" stroke="#1D4ED8" stroke-width="1.8"/>
+    <polygon points="595,204 605,204 600,214" fill="#1D4ED8" stroke="none"/>
+    <text x="614" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1D4ED8" stroke="none">25 N</text>
+  </g>
+  <text x="36" y="462" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#71717A" letter-spacing="0.06em">PRJ-03 // DRONE-ARM-TOPO-OPT // REPLACE WITH RENDER: 1600x1000 PNG/WEBP</text>
+</svg>

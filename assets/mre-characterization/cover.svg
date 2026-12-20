@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="#71717A" stroke-opacity="0.14" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <path d="M 20 36 L 20 20 L 36 20 M 764 20 L 780 20 L 780 36 M 20 464 L 20 480 L 36 480 M 764 480 L 780 480 L 780 464" stroke="#71717A" stroke-opacity="0.5" stroke-width="1.2"/>
+  <!-- MRE Specimen & Test Fixture schematic -->
+  <g stroke="#52525B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Upper & lower test rig platens -->
+    <rect x="270" y="130" width="260" height="32" rx="2"/>
+    <rect x="270" y="338" width="260" height="32" rx="2"/>
+    <!-- Guide columns -->
+    <line x1="295" y1="162" x2="295" y2="338"/>
+    <line x1="505" y1="162" x2="505" y2="338"/>
+    <!-- MRE Specimen -->
+    <rect x="345" y="210" width="110" height="80" rx="2" stroke="#1D4ED8" stroke-width="1.8"/>
+    <!-- Magnetic flux lines -->
+    <path d="M 325 225 C 360 225, 440 225, 475 225" stroke="#1D4ED8" stroke-dasharray="4 4" stroke-width="1.2"/>
+    <path d="M 325 250 C 360 250, 440 250, 475 250" stroke="#1D4ED8" stroke-dasharray="4 4" stroke-width="1.2"/>
+    <path d="M 325 275 C 360 275, 440 275, 475 275" stroke="#1D4ED8" stroke-dasharray="4 4" stroke-width="1.2"/>
+    <!-- Fixture clamps -->
+    <rect x="330" y="162" width="140" height="48" rx="2"/>
+    <rect x="330" y="290" width="140" height="48" rx="2"/>
+  </g>
+  <text x="36" y="462" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#71717A" letter-spacing="0.06em">PRJ-04 // MRE-CHARACTERIZATION // REPLACE WITH RENDER: 1600x1000 PNG/WEBP</text>
+</svg>

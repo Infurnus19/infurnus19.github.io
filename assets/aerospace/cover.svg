@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="#71717A" stroke-opacity="0.14" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <path d="M 20 36 L 20 20 L 36 20 M 764 20 L 780 20 L 780 36 M 20 464 L 20 480 L 36 480 M 764 480 L 780 480 L 780 464" stroke="#71717A" stroke-opacity="0.5" stroke-width="1.2"/>
+  <!-- Swept airfoil & delta planform contours -->
+  <g stroke="#52525B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Swept wing planform -->
+    <path d="M 180 310 L 390 140 L 420 140 L 620 310 L 560 330 L 405 245 L 240 330 Z"/>
+    <!-- Centerline -->
+    <line x1="400" y1="110" x2="400" y2="380" stroke-dasharray="6 4" stroke-opacity="0.5"/>
+    <!-- Airfoil camber / surface loft lines -->
+    <path d="M 230 275 Q 400 205 570 275" stroke="#1D4ED8" stroke-width="1.8"/>
+    <path d="M 265 245 Q 400 185 535 245" stroke-opacity="0.6"/>
+    <path d="M 300 215 Q 400 165 500 215" stroke-opacity="0.6"/>
+  </g>
+  <text x="36" y="462" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#71717A" letter-spacing="0.06em">PRJ-05 // AEROSPACE-SURFACES // REPLACE WITH RENDER: 1600x1000 PNG/WEBP</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="#71717A" stroke-opacity="0.14" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <!-- Corner registration marks -->
+  <path d="M 20 36 L 20 20 L 36 20 M 764 20 L 780 20 L 780 36 M 20 464 L 20 480 L 36 480 M 764 480 L 780 480 L 780 464" stroke="#71717A" stroke-opacity="0.5" stroke-width="1.2"/>
+  <!-- 6-Wheeled Security Inspection Robot schematic -->
+  <g stroke="#52525B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Chassis body -->
+    <rect x="200" y="185" width="400" height="70" rx="6"/>
+    <path d="M 225 185 L 255 150 L 490 150 L 520 185"/>
+    <!-- Sensor turret / camera mast -->
+    <rect x="330" y="120" width="70" height="30" rx="3" stroke="#1D4ED8" stroke-width="1.8"/>
+    <circle cx="380" cy="135" r="7" stroke="#1D4ED8" stroke-width="1.8"/>
+    <!-- Rocker-bogie suspension arms -->
+    <path d="M 240 255 L 240 295 M 400 255 L 400 295 M 560 255 L 560 295"/>
+    <path d="M 240 272 L 400 272 L 560 272" stroke-dasharray="5 4"/>
+    <!-- 6 wheels (3 visible side-profile pairs) -->
+    <circle cx="240" cy="300" r="36"/>
+    <circle cx="240" cy="300" r="14" stroke="#1D4ED8" stroke-width="1.5"/>
+    <circle cx="400" cy="300" r="36"/>
+    <circle cx="400" cy="300" r="14" stroke="#1D4ED8" stroke-width="1.5"/>
+    <circle cx="560" cy="300" r="36"/>
+    <circle cx="560" cy="300" r="14" stroke="#1D4ED8" stroke-width="1.5"/>
+    <!-- Ground datum -->
+    <line x1="150" y1="338" x2="650" y2="338" stroke-opacity="0.4" stroke-dasharray="6 4"/>
+  </g>
+  <text x="36" y="462" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#71717A" letter-spacing="0.06em">PRJ-01 // INSPECTION-ROBOT // REPLACE WITH RENDER: 1600x1000 PNG/WEBP</text>
+</svg>
