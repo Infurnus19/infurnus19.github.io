@@ -75,7 +75,7 @@ window.PROJECTS = [
     keySpec: "Design Patent No. 491819-001 (Patent Office, Government of India)",
     summary:
       "Co-invented six-wheeled security inspection robot granted a registered design patent in India.",
-    coverImage: "assets/inspection-robot/cover.svg",
+    coverImage: "assets/inspection-robot/01-isometric-cad.jpg.jpeg",
     glbSrc: "",
     problemConstraints:
       "Develop a compact, six-wheeled mobile platform tailored for security inspection tasks with a cohesive mechanical envelope suitable for formal industrial design registration.",
@@ -87,10 +87,19 @@ window.PROJECTS = [
       "Granted Registered Design Patent No. 491819-001 by the Patent Office, Government of India (April 2026)."
     ],
     resultsMetrics: [],
+    videos: [],
     gallery: [
       {
-        src: "assets/inspection-robot/cover.svg",
-        caption: "PRJ-01 — Six-Wheeled Security Inspection Robot schematic placeholder"
+        src: "assets/inspection-robot/01-isometric-cad.jpg.jpeg",
+        caption: "Isometric CAD"
+      },
+      {
+        src: "assets/inspection-robot/02-physical-prototype.jpg.jpeg",
+        caption: "Physical Prototype"
+      },
+      {
+        src: "assets/inspection-robot/03-design-patent-certificate.jpg.jpeg",
+        caption: "Design Patent Certificate"
       }
     ]
   },
@@ -105,7 +114,7 @@ window.PROJECTS = [
     keySpec: "12–15 kg vertical spinner; Aluminum 6061-T6 tab-and-slot chassis",
     summary:
       "Combat robot chassis and mechanical layout engineered for competitive Robo Wars using a tab-and-slot Aluminum 6061-T6 architecture modeled in Autodesk Fusion 360.",
-    coverImage: "assets/chakra/cover.svg",
+    coverImage: "assets/chakra/01-chassis-isometric-cad.jpg.jpeg",
     glbSrc: "",
     problemConstraints:
       "Meet strict 12–15 kg featherweight class mass limits while surviving high-energy impacts and housing a vertical spinner weapon system.",
@@ -117,10 +126,24 @@ window.PROJECTS = [
       "Completed mechanical layout and tab-and-slot chassis packaging for competitive Robo Wars."
     ],
     resultsMetrics: [],
+    videos: [
+      {
+        src: "assets/chakra/04-outdoor-drive-test.mp4",
+        caption: "Outdoor Drive Test"
+      }
+    ],
     gallery: [
       {
-        src: "assets/chakra/cover.svg",
-        caption: "PRJ-02 — Chakra Featherweight Combat Robot schematic placeholder"
+        src: "assets/chakra/01-chassis-isometric-cad.jpg.jpeg",
+        caption: "Chassis Isometric CAD"
+      },
+      {
+        src: "assets/chakra/02-weapon-cad.jpg.jpeg",
+        caption: "Weapon CAD"
+      },
+      {
+        src: "assets/chakra/03-physical-prototype.jpg.jpeg",
+        caption: "Physical Prototype"
       }
     ]
   },
@@ -136,7 +159,7 @@ window.PROJECTS = [
       "Steel AISI 304; M5 fasteners; cantilever supports; 25 N loads; 0.003 m min thickness",
     summary:
       "Minimum-mass topology optimization and finite element analysis of a structural drone arm under cantilever boundary conditions and 25 N applied loads in Altair Inspire, with a 0.003 m minimum thickness manufacturing constraint.",
-    coverImage: "assets/drone-arm/cover.svg",
+    coverImage: "assets/drone-arm/01-topology-optimized-truss.jpeg",
     glbSrc: "",
     problemConstraints:
       "Minimize structural mass of a drone arm while respecting manufacturability (0.003 m minimum member thickness) and sustaining cantilever operational loads.",
@@ -150,10 +173,36 @@ window.PROJECTS = [
       "Completed topology optimization and FEA verification under the Siemens Industry Readiness Program (SIRP)."
     ],
     resultsMetrics: [],
+    resultsKpis: [
+      { label: "Baseline Mass", value: "1.137 kg" },
+      { label: "Optimized Mass", value: "0.5244 kg", sublabel: "0.079 kg center span" },
+      { label: "Mass Reduction", value: "53.9%", sublabel: "0.613 kg saved" },
+      { label: "Convergence", value: "43 iterations", sublabel: "Altair Inspire 2026.1" }
+    ],
+    resultsTable: {
+      headers: ["Run", "Load Case", "Min FoS", "Max von Mises Stress", "Total Mass"],
+      rows: [
+        ["OPTIMISE_min_mass(6) [Baseline]", "Result Envelope", "36.0", "5.972 MPa (5.972e+06 Pa)", "1.137 kg"],
+        ["OPTIMISE_min_mass(6) [Baseline]", "Vertical case", "36.0", "5.972 MPa (5.972e+06 Pa)", "1.137 kg"],
+        ["OPTIMISE_min_mass(6) [Baseline]", "Horizontal case", "233.4", "0.921 MPa (9.210e+05 Pa)", "1.137 kg"],
+        ["Min Mass SF 2.5 (5) [Optimized]", "Result Envelope", "5.3", "40.56 MPa (4.056e+07 Pa)", "0.5244 kg"],
+        ["Min Mass SF 2.5 (5) [Optimized]", "Horizontal case", "5.3", "40.56 MPa (4.056e+07 Pa)", "0.5244 kg"],
+        ["Min Mass SF 2.5 (5) [Optimized]", "Vertical case", "5.8", "36.94 MPa (3.694e+07 Pa)", "0.5244 kg"]
+      ]
+    },
+    videos: [],
     gallery: [
       {
-        src: "assets/drone-arm/cover.svg",
-        caption: "PRJ-03 — Drone Arm Topology Optimization schematic placeholder"
+        src: "assets/drone-arm/01-topology-optimized-truss.jpeg",
+        caption: "Converged 4-rail space-frame truss topology — Altair Inspire 2026.1 (43 iterations)"
+      },
+      {
+        src: "assets/drone-arm/02-defeaturing-sequence.jpeg",
+        caption: "Defeaturing sequence: (1a) motor-pad edge rounds, (1b) upper channel pocket suppression, (1c) longitudinal edge chamfers, (1d) defeatured prismatic B-Rep baseline"
+      },
+      {
+        src: "assets/drone-arm/03-compare-results-table.jpeg",
+        caption: "Raw Altair Inspire Compare Results output"
       }
     ]
   },

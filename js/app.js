@@ -26,6 +26,7 @@
 
   var lightboxModal = document.getElementById("lightbox-modal");
   var lightboxImg = document.getElementById("lightbox-img");
+  var lightboxCounter = document.getElementById("lightbox-counter");
   var lightboxCaption = document.getElementById("lightbox-caption");
   var lbPrevBtn = document.getElementById("lb-prev");
   var lbNextBtn = document.getElementById("lb-next");
@@ -231,6 +232,86 @@
         "</div>";
     }
 
+    var kpisHtml = "";
+    if (Array.isArray(p.resultsKpis) && p.resultsKpis.length > 0) {
+      kpisHtml =
+        '<div class="ds-kpi-strip">' +
+        p.resultsKpis
+          .map(function (k) {
+            return (
+              '<div class="ds-kpi-card">' +
+              '<div class="ds-kpi-label">' + escapeHtml(k.label) + "</div>" +
+              '<div class="ds-kpi-value">' + escapeHtml(k.value) + "</div>" +
+              (k.sublabel ? '<div class="ds-kpi-sublabel">' + escapeHtml(k.sublabel) + "</div>" : "") +
+              "</div>"
+            );
+          })
+          .join("") +
+        "</div>";
+    }
+
+    var tableHtml = "";
+    if (p.resultsTable && Array.isArray(p.resultsTable.headers) && Array.isArray(p.resultsTable.rows) && p.resultsTable.rows.length > 0) {
+      tableHtml =
+        '<div class="ds-table-wrap">' +
+        '<table class="ds-table">' +
+        "<thead><tr>" +
+        p.resultsTable.headers.map(function (h) { return "<th>" + escapeHtml(h) + "</th>"; }).join("") +
+        "</tr></thead>" +
+        "<tbody>" +
+        p.resultsTable.rows
+          .map(function (row) {
+            return (
+              "<tr>" +
+              row
+                .map(function (cell, cIdx) {
+                  var cls = cIdx >= 2 ? ' class="num"' : "";
+                  return "<td" + cls + ">" + escapeHtml(cell) + "</td>";
+                })
+                .join("") +
+              "</tr>"
+            );
+          })
+          .join("") +
+        "</tbody>" +
+        "</table>" +
+        "</div>";
+    }
+
+    var videosHtml = "";
+    if (Array.isArray(p.videos) && p.videos.length > 0) {
+      videosHtml =
+        '<div class="ds-section">' +
+        '<h3 class="ds-section-title">Test &amp; Prototype Video</h3>' +
+        '<div class="ds-video-grid">' +
+        p.videos
+          .map(function (v) {
+            var src = v.src || "";
+            var ytMatch = src.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+            var mediaEl = "";
+            if (ytMatch) {
+              mediaEl =
+                '<div class="ds-video-embed">' +
+                '<iframe src="https://www.youtube.com/embed/' + escapeHtml(ytMatch[1]) + '" title="' + escapeHtml(v.caption || p.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>' +
+                "</div>";
+            } else {
+              mediaEl =
+                '<video class="ds-video-player" controls playsinline preload="metadata">' +
+                '<source src="' + escapeHtml(src) + '">' +
+                "</video>";
+            }
+            return (
+              '<div class="ds-video-card">' +
+              mediaEl +
+              (v.caption ? '<div class="ds-video-caption">' + escapeHtml(v.caption) + "</div>" : "") +
+              "</div>"
+            );
+          })
+          .join("") +
+        "</div>" +
+        "</div>";
+    }
+
     datasheetContent.innerHTML =
       '<div class="ds-header">' +
       '<div class="ds-kicker mono">' + escapeHtml(p.id) + " // " + escapeHtml(p.category) + "</div>" +
@@ -260,8 +341,11 @@
       '<ul class="ds-list">' +
       (p.resultsNotes || []).map(function (r) { return "<li>" + escapeHtml(r) + "</li>"; }).join("") +
       "</ul>" +
+      kpisHtml +
       metricsHtml +
+      tableHtml +
       "</div>" +
+      videosHtml +
       viewerHtml +
       '<div class="ds-section">' +
       '<h3 class="ds-section-title">Gallery &amp; Inspection</h3>' +
@@ -319,6 +403,7 @@
     lightboxImg.alt = item.caption || "";
     lightboxImg.classList.remove("zoomed");
     lbZoomBtn.textContent = "ZOOM 100%";
+    lightboxCounter.textContent = (activeLightboxIndex + 1) + " / " + activeGallery.length;
     lightboxCaption.textContent = item.caption || "";
   }
 
