@@ -45,7 +45,7 @@
   function updateThemeButton() {
     var isDark = document.documentElement.getAttribute("data-theme") === "dark";
     themeToggleBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
-    themeToggleBtn.querySelector(".theme-label").textContent = isDark ? "LIGHT" : "DARK";
+    themeToggleBtn.querySelector(".theme-label").textContent = isDark ? "Light" : "Dark";
   }
 
   themeToggleBtn.addEventListener("click", function () {
@@ -82,7 +82,7 @@
     if (posEl && Array.isArray(PROFILE.positions)) {
       posEl.innerHTML = PROFILE.positions
         .map(function (p) {
-          return '<span class="position-pill">' + escapeHtml(p) + "</span>";
+          return '<span class="position-item">' + escapeHtml(p) + "</span>";
         })
         .join("");
     }
@@ -187,6 +187,8 @@
 
     activeProjectIndex = idx;
     var p = PROJECTS[idx];
+    var topbarTitleEl = document.getElementById("ds-topbar-title");
+    if (topbarTitleEl) topbarTitleEl.textContent = p.title;
     var hasGlb = Boolean(p.glbSrc && p.glbSrc.trim() !== "");
     if (hasGlb) ensureModelViewer();
 
