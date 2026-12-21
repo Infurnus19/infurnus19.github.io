@@ -69,6 +69,12 @@
     var posEl = document.getElementById("hero-positions");
     var stackEl = document.getElementById("stack-chips");
     var credEl = document.getElementById("credentials-grid");
+    var tbCountEl = document.getElementById("tb-project-count");
+
+    if (tbCountEl) {
+      var countStr = PROJECTS.length < 10 ? "0" + PROJECTS.length : String(PROJECTS.length);
+      tbCountEl.textContent = countStr + " DATASHEETS";
+    }
 
     if (summaryEl) summaryEl.textContent = PROFILE.summary || "";
     if (affEl) affEl.textContent = PROFILE.affiliation || "";
@@ -207,19 +213,32 @@
       : [{ src: p.coverImage, caption: p.title }];
     activeGallery = gallery;
 
+    var activeLeadIndex = 0;
+    var leadCaption = gallery[0] ? gallery[0].caption || p.title : p.title;
+    var thumbsHtml = "";
+    if (gallery.length > 1) {
+      thumbsHtml =
+        '<div class="ds-thumb-strip" role="list">' +
+        gallery
+          .map(function (item, gIdx) {
+            return (
+              '<button type="button" class="ds-thumb-btn' + (gIdx === 0 ? " active" : "") + '" data-thumb-idx="' + gIdx + '" aria-label="View figure ' + (gIdx + 1) + ': ' + escapeHtml(item.caption || p.title) + '">' +
+              '<img src="' + escapeHtml(item.src) + '" alt="">' +
+              "</button>"
+            );
+          })
+          .join("") +
+        "</div>";
+    }
+
     var galleryHtml =
-      '<div class="ds-gallery-grid">' +
-      gallery
-        .map(function (item, gIdx) {
-          return (
-            '<button type="button" class="ds-gallery-item" data-gallery-idx="' + gIdx + '">' +
-            '<img src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(item.caption || p.title) + '">' +
-            '<div class="ds-gallery-caption">' + escapeHtml(item.caption || "") + "</div>" +
-            "</button>"
-          );
-        })
-        .join("") +
-      "</div>";
+      '<div class="ds-lead-figure">' +
+      '<button type="button" class="ds-lead-btn" data-gallery-idx="0" aria-label="Inspect full-resolution figure in lightbox">' +
+      '<img id="ds-lead-img" src="' + escapeHtml(gallery[0].src) + '" alt="' + escapeHtml(leadCaption) + '">' +
+      "</button>" +
+      '<div id="ds-lead-caption" class="ds-gallery-caption">' + escapeHtml(leadCaption) + "</div>" +
+      "</div>" +
+      thumbsHtml;
 
     var viewerHtml = "";
     if (hasGlb) {
@@ -282,7 +301,7 @@
     if (Array.isArray(p.videos) && p.videos.length > 0) {
       videosHtml =
         '<div class="ds-section">' +
-        '<h3 class="ds-section-title">Test &amp; Prototype Video</h3>' +
+        '<h3 class="ds-section-title">04 / Test &amp; Prototype Video</h3>' +
         '<div class="ds-video-grid">' +
         p.videos
           .map(function (v) {
@@ -327,18 +346,18 @@
       '<div class="ds-spec-cell"><div class="ds-spec-label">Key Constraint / Standard</div><div class="ds-spec-value">' + escapeHtml(p.keySpec) + "</div></div>" +
       "</div>" +
       '<div class="ds-section">' +
-      '<h3 class="ds-section-title">Problem &amp; Design Constraints</h3>' +
-      '<p style="margin:0;color:var(--muted);font-size:0.92rem;">' + escapeHtml(p.problemConstraints) + "</p>" +
+      '<h3 class="ds-section-title">01 / Constraints</h3>' +
+      '<p class="ds-prose">' + escapeHtml(p.problemConstraints) + "</p>" +
       "</div>" +
       '<div class="ds-section">' +
-      '<h3 class="ds-section-title">Modeling / Simulation Setup</h3>' +
-      '<ul class="ds-list">' +
+      '<h3 class="ds-section-title">02 / Setup</h3>' +
+      '<ul class="ds-list ds-prose">' +
       (p.setupDetails || []).map(function (d) { return "<li>" + escapeHtml(d) + "</li>"; }).join("") +
       "</ul>" +
       "</div>" +
       '<div class="ds-section">' +
-      '<h3 class="ds-section-title">Results &amp; Verification</h3>' +
-      '<ul class="ds-list">' +
+      '<h3 class="ds-section-title">03 / Results</h3>' +
+      '<ul class="ds-list ds-prose">' +
       (p.resultsNotes || []).map(function (r) { return "<li>" + escapeHtml(r) + "</li>"; }).join("") +
       "</ul>" +
       kpisHtml +
@@ -348,7 +367,7 @@
       videosHtml +
       viewerHtml +
       '<div class="ds-section">' +
-      '<h3 class="ds-section-title">Gallery &amp; Inspection</h3>' +
+      '<h3 class="ds-section-title">05 / Gallery</h3>' +
       galleryHtml +
       "</div>";
 
@@ -417,6 +436,27 @@
   }
 
   datasheetContent.addEventListener("click", function (e) {
+    var thumbBtn = e.target.closest("[data-thumb-idx]");
+    if (thumbBtn) {
+      var tIdx = parseInt(thumbBtn.getAttribute("data-thumb-idx"), 10) || 0;
+      var item = activeGallery[tIdx];
+      if (item) {
+        var leadImg = document.getElementById("ds-lead-img");
+        var leadCap = document.getElementById("ds-lead-caption");
+        var leadBtn = datasheetContent.querySelector(".ds-lead-btn");
+        if (leadImg) {
+          leadImg.src = item.src;
+          leadImg.alt = item.caption || "";
+        }
+        if (leadCap) leadCap.textContent = item.caption || "";
+        if (leadBtn) leadBtn.setAttribute("data-gallery-idx", String(tIdx));
+        datasheetContent.querySelectorAll(".ds-thumb-btn").forEach(function (b) {
+          b.classList.toggle("active", b === thumbBtn);
+        });
+      }
+      return;
+    }
+
     var item = e.target.closest("[data-gallery-idx]");
     if (item) {
       openLightbox(parseInt(item.getAttribute("data-gallery-idx"), 10) || 0);

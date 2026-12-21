@@ -84,6 +84,7 @@ window.PROJECTS = [
       "Six-wheeled chassis layout engineered for stability and inspection payload integration."
     ],
     resultsNotes: [
+      "Goal accomplished: Co-invented a cohesive six-wheeled security inspection platform and secured formal industrial design protection.",
       "Granted Registered Design Patent No. 491819-001 by the Patent Office, Government of India (April 2026)."
     ],
     resultsMetrics: [],
@@ -123,7 +124,8 @@ window.PROJECTS = [
       "Primary structural material: Aluminum 6061-T6 for strength-to-weight efficiency and machinability."
     ],
     resultsNotes: [
-      "Completed mechanical layout and tab-and-slot chassis packaging for competitive Robo Wars."
+      "Goal accomplished: Designed a 12–15 kg featherweight vertical spinner combat robot using an interlocking Aluminum 6061-T6 tab-and-slot chassis in Autodesk Fusion 360.",
+      "Built the physical prototype and validated drivetrain mobility in an outdoor drive test."
     ],
     resultsMetrics: [],
     videos: [
@@ -152,8 +154,8 @@ window.PROJECTS = [
     slug: "drone-arm",
     title: "Drone Arm Topology Optimization & FEA",
     category: "FEA & Optimization",
-    role: "Minor Project (SIRP)",
-    dateStatus: "December 2026 | Siemens Industry Readiness Program",
+    role: "Structural Optimization & FEA",
+    dateStatus: "December 2026",
     tools: ["Altair Inspire"],
     keySpec:
       "Steel AISI 304; M5 fasteners; cantilever supports; 25 N loads; 0.003 m min thickness",
@@ -170,7 +172,8 @@ window.PROJECTS = [
       "Optimization objective: Minimum mass with 0.003 m minimum thickness constraint in Altair Inspire."
     ],
     resultsNotes: [
-      "Completed topology optimization and FEA verification under the Siemens Industry Readiness Program (SIRP)."
+      "Goal accomplished: Achieved a 53.9% mass reduction (1.137 kg baseline down to 0.5244 kg, saving 0.613 kg) in 43 iterations in Altair Inspire 2026.1 while maintaining structural integrity.",
+      "Ensured a minimum Factor of Safety of 5.3 (Horizontal case, 40.56 MPa max von Mises stress) and 5.8 (Vertical case, 36.94 MPa max von Mises stress) under 25 N cantilever loads."
     ],
     resultsMetrics: [],
     resultsKpis: [
@@ -226,6 +229,7 @@ window.PROJECTS = [
       "Custom assembly fixtures and mechanical test rigs designed in CATIA for physical prototyping."
     ],
     resultsNotes: [
+      "Goal accomplished: Developed ANSYS simulations for Magnetorheological Elastomers (MRE) and designed custom CATIA assembly fixtures and mechanical test rigs for repeatable physical specimen testing.",
       "Ongoing research internship work at Punjab Engineering College (PEC), Chandigarh."
     ],
     resultsMetrics: [],
@@ -256,7 +260,7 @@ window.PROJECTS = [
       "Concept-level aerodynamic and structural evaluation in ANSYS Workbench."
     ],
     resultsNotes: [
-      "Independent study demonstrating complex lofting, surface continuity, and simulation preparation."
+      "Goal accomplished: Constructed smooth, watertight multi-curvature aerodynamic surface models (F-16, B-2 stealth bomber, Airbus A350 wing) in Autodesk Fusion 360 and prepared them for concept-level CFD/FEA in ANSYS Workbench."
     ],
     resultsMetrics: [],
     gallery: [
@@ -287,7 +291,8 @@ window.PROJECTS = [
       "Firmware & data acquisition developed in PlatformIO."
     ],
     resultsNotes: [
-      "Completed functional hardware prototype and awarded Grade A (December 2026)."
+      "Goal accomplished: Built and demonstrated a functional vibratory gyroscope prototype integrating 128 Hz, 256 Hz, and 512 Hz tuning forks, piezoelectric sensors, an MPU-9250 IMU, and Arduino Uno firmware via PlatformIO.",
+      "Awarded Grade A (December 2026)."
     ],
     resultsMetrics: [],
     gallery: [
@@ -317,7 +322,7 @@ window.PROJECTS = [
       "Focused on mechanical packaging and range-of-motion verification."
     ],
     resultsNotes: [
-      "Completed multi-DOF articulated arm CAD assembly."
+      "Goal accomplished: Completed a multi-part 3D CAD assembly of a multi-DOF articulated robotic arm with defined revolute joint constraints, link clearances, and compact packaging."
     ],
     resultsMetrics: [],
     gallery: [
@@ -348,7 +353,7 @@ window.PROJECTS = [
       "Interconnects: Soldered perfboard assembly for mechanical reliability."
     ],
     resultsNotes: [
-      "Built and tested functional weight-conscious RC boat hardware prototype."
+      "Goal accomplished: Built and tested a weight-conscious RC boat prototype using ESP32/Arduino control, 2S/3S 500–750 mAh LiPo power with XY3606/LM2596 buck regulation, and soldered perfboard interconnects."
     ],
     resultsMetrics: [],
     gallery: [
