@@ -251,7 +251,7 @@ window.PROJECTS = [
     keySpec: "F-16, B-2 stealth bomber, Airbus A350 wing surfaces",
     summary:
       "Complex aerodynamic surface modeling of an F-16, B-2 stealth bomber, and Airbus A350 wing in Autodesk Fusion 360 paired with concept-level aerodynamic and structural evaluation in ANSYS Workbench.",
-    coverImage: "assets/aerospace/cover.svg",
+    coverImage: "assets/aerospace/a350_1.jpeg",
     glbSrc: "",
     problemConstraints:
       "Construct smooth, watertight multi-curvature aerodynamic surfaces suitable for downstream concept-level CFD and structural FEA evaluation.",
@@ -263,10 +263,28 @@ window.PROJECTS = [
       "Goal accomplished: Constructed smooth, watertight multi-curvature aerodynamic surface models (F-16, B-2 stealth bomber, Airbus A350 wing) in Autodesk Fusion 360 and prepared them for concept-level CFD/FEA in ANSYS Workbench."
     ],
     resultsMetrics: [],
+    videos: [
+      {
+        src: "assets/aerospace/rapidsave.com_airbus_350-z4jc8dbmb9ah1-.mp4",
+        caption: "Airbus A350 Surface & Flow Visualization"
+      }
+    ],
     gallery: [
       {
-        src: "assets/aerospace/cover.svg",
-        caption: "PRJ-05 — Aerospace Surface Modeling & CFD/FEA schematic placeholder"
+        src: "assets/aerospace/a350_1.jpeg",
+        caption: "Airbus A350 Wing Surface — View 1"
+      },
+      {
+        src: "assets/aerospace/a350_2.jpeg",
+        caption: "Airbus A350 Wing Surface — View 2"
+      },
+      {
+        src: "assets/aerospace/f-16 front_1.jpeg",
+        caption: "F-16 Surface Model — Front View"
+      },
+      {
+        src: "assets/aerospace/f16_2.jpeg",
+        caption: "F-16 Surface Model — View 2"
       }
     ]
   },
@@ -281,7 +299,7 @@ window.PROJECTS = [
     keySpec: "128 Hz, 256 Hz, 512 Hz tuning forks; piezoelectric sensors",
     summary:
       "Functional tuning fork gyroscope hardware prototype combining 128 Hz, 256 Hz, and 512 Hz tuning forks with piezoelectric sensing, an MPU-9250 IMU, and an Arduino Uno programmed via PlatformIO.",
-    coverImage: "assets/tuning-fork/cover.svg",
+    coverImage: "assets/tuning-fork/real_gyro.jpeg",
     glbSrc: "",
     problemConstraints:
       "Demonstrate vibratory Coriolis gyroscope principles using physical acoustic resonators coupled with low-cost piezoelectric transducers and inertial reference.",
@@ -295,10 +313,15 @@ window.PROJECTS = [
       "Awarded Grade A (December 2026)."
     ],
     resultsMetrics: [],
+    videos: [],
     gallery: [
       {
-        src: "assets/tuning-fork/cover.svg",
-        caption: "PRJ-06 — Tuning Fork Gyroscope Prototype schematic placeholder"
+        src: "assets/tuning-fork/real_gyro.jpeg",
+        caption: "Tuning Fork Gyroscope Hardware Prototype"
+      },
+      {
+        src: "assets/tuning-fork/turning fork.jpeg",
+        caption: "Tuning Fork & Piezoelectric Sensor Setup"
       }
     ]
   },
@@ -313,7 +336,7 @@ window.PROJECTS = [
     keySpec: "Multi-degree-of-freedom articulated arm assembly",
     summary:
       "Mechanical design and multi-part CAD assembly of a multi-degree-of-freedom robotic arm focused on joint articulation, assembly constraints, and packaging.",
-    coverImage: "assets/robotic-arm/cover.svg",
+    coverImage: "assets/robotic-arm/roboticarm.webp",
     glbSrc: "",
     problemConstraints:
       "Design an articulated multi-DOF robotic arm with clean joint interfaces, proper kinematic constraints, and compact component packaging.",
@@ -325,10 +348,11 @@ window.PROJECTS = [
       "Goal accomplished: Completed a multi-part 3D CAD assembly of a multi-DOF articulated robotic arm with defined revolute joint constraints, link clearances, and compact packaging."
     ],
     resultsMetrics: [],
+    videos: [],
     gallery: [
       {
-        src: "assets/robotic-arm/cover.svg",
-        caption: "PRJ-07 — Multi-DOF Robotic Arm Assembly schematic placeholder"
+        src: "assets/robotic-arm/roboticarm.webp",
+        caption: "Multi-DOF Robotic Arm CAD Assembly"
       }
     ]
   },
